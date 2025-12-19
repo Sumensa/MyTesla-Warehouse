@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:converters="clr-namespace:Maui_L_M_System.Converters"
+             x:Class="Maui_L_M_System.Pages.DataPointManagementPage"
+             Title="{Binding PageTitle}">
+    
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:AccessTypeColorConverter x:Key="AccessTypeColorConverter"/>
+            <converters:AccessTypeTextConverter x:Key="AccessTypeTextConverter"/>
+            <converters:DataTypeTextConverter x:Key="DataTypeTextConverter"/>
+            <converters:StringNotEmptyConverter x:Key="StringNotEmptyConverter"/>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        
+        <!-- 工具栏 -->
+        <Grid Grid.Row="0" Padding="15" BackgroundColor="LightGray">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            
+            <Button Grid.Column="0"
+                    Text="返回"
+                    Command="{Binding BackCommand}"
+                    BackgroundColor="Gray"
+                    TextColor="White"
+                    Margin="0,0,10,0"/>
+            
+            <Button Grid.Column="2" 
+                    Text="添加数据点" 
+                    Command="{Binding AddDataPointCommand}"
+                    BackgroundColor="Green"
+                    TextColor="White"
+                    Margin="5,0"/>
+            
+            <Button Grid.Column="3" 
+                    Text="刷新" 
+                    Command="{Binding RefreshCommand}"
+                    BackgroundColor="Blue"
+                    TextColor="White"
+                    Margin="5,0"/>
+        </Grid>
+        
+        <!-- 数据点列表 -->
+        <RefreshView Grid.Row="1" 
+                     IsRefreshing="{Binding IsRefreshing}"
+                     Command="{Binding RefreshCommand}">
+            <CollectionView ItemsSource="{Binding DataPoints}"
+                           SelectedItem="{Binding SelectedDataPoint}"
+                           SelectionMode="Single">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Padding="15" BackgroundColor="White" Margin="5">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <!-- 数据点名称和访问类型 -->
+                            <StackLayout Grid.Row="0" Grid.Column="0" Orientation="Horizontal">
+                                <Label Text="{Binding Name}" 
+                                       FontSize="18" 
+                                       FontAttributes="Bold"
+                                       VerticalOptions="Center"/>
+                                <Frame BackgroundColor="{Binding AccessType, Converter={StaticResource AccessTypeColorConverter}}"
+                                       Padding="8,4"
+                                       CornerRadius="12"
+                                       HasShadow="False"
+                                       Margin="10,0,0,0">
+                                    <Label Text="{Binding AccessType, Converter={StaticResource AccessTypeTextConverter}}"
+                                           TextColor="White"
+                                           FontSize="12"/>
+                                </Frame>
+                            </StackLayout>
+                            
+                            <!-- 地址 -->
+                            <Label Grid.Row="1" Grid.Column="0"
+                                   Text="{Binding Address, StringFormat='地址: {0}'}"
+                                   TextColor="DarkBlue"
+                                   FontSize="14"
+                                   Margin="0,5,0,0"/>
+                            
+                            <!-- 数据类型和单位 -->
+                            <StackLayout Grid.Row="2" Grid.Column="0" Orientation="Horizontal" Margin="0,2,0,0">
+                                <Label Text="{Binding DataType, Converter={StaticResource DataTypeTextConverter}, StringFormat='类型: {0}'}"
+                                       TextColor="Gray"
+                                       FontSize="12"/>
+                                <Label Text="{Binding Unit, StringFormat='单位: {0}'}"
+                                       TextColor="Gray"
+                                       FontSize="12"
+                                       Margin="15,0,0,0"
+                                       IsVisible="{Binding Unit, Converter={StaticResource StringNotEmptyConverter}}"/>
+                            </StackLayout>
+                            
+                            <!-- 描述 -->
+                            <Label Grid.Row="3" Grid.Column="0"
+                                   Text="{Binding Description}"
+                                   TextColor="Gray"
+                                   FontSize="12"
+                                   Margin="0,2,0,0"
+                                   IsVisible="{Binding Description, Converter={StaticResource StringNotEmptyConverter}}"/>
+                            
+                            <!-- 操作按钮 -->
+                            <StackLayout Grid.Row="0" Grid.RowSpan="4" Grid.Column="1" 
+                                        Orientation="Vertical" 
+                                        VerticalOptions="Center"
+                                        Spacing="5">
+                                <Button Text="编辑"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.EditDataPointCommand}"
+                                        CommandParameter="{Binding .}"
+                                        BackgroundColor="Orange"
+                                        TextColor="White"
+                                        FontSize="12"
+                                        WidthRequest="60"
+                                        HeightRequest="30"/>
+                                
+                                <Button Text="删除"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeleteDataPointCommand}"
+                                        CommandParameter="{Binding .}"
+                                        BackgroundColor="Red"
+                                        TextColor="White"
+                                        FontSize="12"
+                                        WidthRequest="60"
+                                        HeightRequest="30"/>
+                            </StackLayout>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+                
+                <CollectionView.EmptyView>
+                    <StackLayout VerticalOptions="Center" HorizontalOptions="Center" Padding="50">
+                        <Label Text="暂无数据点配置"
+                               FontSize="16"
+                               TextColor="Gray"
+                               HorizontalOptions="Center"/>
+                        <Label Text="点击 添加数据点 按钮开始配置数据点"
+                               FontSize="14"
+                               TextColor="LightGray"
+                               HorizontalOptions="Center"
+                               Margin="0,10,0,0"/>
+                    </StackLayout>
+                </CollectionView.EmptyView>
+            </CollectionView>
+        </RefreshView>
+        
+        <!-- 加载指示器 -->
+        <ActivityIndicator Grid.Row="1"
+                          IsVisible="{Binding IsLoading}"
+                          IsRunning="{Binding IsLoading}"
+                          Color="Blue"
+                          VerticalOptions="Center"
+                          HorizontalOptions="Center"/>
+    </Grid>
+</ContentPage>

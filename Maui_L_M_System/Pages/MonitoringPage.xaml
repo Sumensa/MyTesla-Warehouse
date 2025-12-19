@@ -1,0 +1,517 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Maui_L_M_System.Pages.MonitoringPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:converters="clr-namespace:Maui_L_M_System.Converters"
+    Title="实时监控">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:IntToBoolConverter x:Key="IntToBoolConverter" />
+            <converters:AlertSeverityColorConverter x:Key="AlertSeverityColorConverter" />
+            <converters:AlertSeverityTextConverter x:Key="AlertSeverityTextConverter" />
+            <converters:DataQualityColorConverter x:Key="DataQualityColorConverter" />
+            <converters:DataQualityTextConverter x:Key="DataQualityTextConverter" />
+            <converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+            <converters:StringNotEmptyConverter x:Key="StringNotEmptyConverter" />
+            <converters:ObjectNotNullConverter x:Key="ObjectNotNullConverter" />
+            <converters:DeviceStatusTextConverter x:Key="DeviceStatusTextConverter" />
+            <converters:DeviceStatusColorConverter x:Key="DeviceStatusColorConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!--  控制面板  -->
+        <Frame
+            Grid.Row="0"
+            Margin="5"
+            Padding="5"
+            BackgroundColor="LightBlue"
+            CornerRadius="5">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <!--  设备选择  -->
+                <StackLayout
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    Orientation="Horizontal"
+                    Spacing="10">
+                    <Label
+                        FontAttributes="Bold"
+                        Text="监控设备:"
+                        VerticalOptions="Center" />
+                    <Picker
+                        Title="选择设备"
+                        ItemDisplayBinding="{Binding Name}"
+                        ItemsSource="{Binding Devices}"
+                        SelectedItem="{Binding SelectedDevice}"
+                        WidthRequest="200" />
+                </StackLayout>
+
+                <!--  监控状态  -->
+                <StackLayout
+                    Grid.Row="0"
+                    Grid.Column="1"
+                    Margin="5"
+                    Orientation="Horizontal"
+                    Spacing="1">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="Caption"
+                        Text="监控状态:"
+                        VerticalOptions="Center" />
+                    <Ellipse
+                        Fill="{Binding MonitoringStatusColor}"
+                        HeightRequest="12"
+                        VerticalOptions="Center"
+                        WidthRequest="12" />
+                    <Label
+                        FontAttributes="Bold"
+                        Text="{Binding MonitoringStatusText}"
+                        TextColor="{Binding MonitoringStatusColor}"
+                        VerticalOptions="Center" />
+                </StackLayout>
+
+                <!--  控制按钮  -->
+                <StackLayout
+                    Grid.Row="0"
+                    Grid.Column="2"
+                    Orientation="Horizontal"
+                    Spacing="2">
+                    <Button
+                        BackgroundColor="Green"
+                        Command="{Binding StartMonitoringCommand}"
+                        FontSize="Caption"
+                        Text="开始监控"
+                        TextColor="White"
+                        WidthRequest="80" />
+
+                    <Button
+                        BackgroundColor="Red"
+                        Command="{Binding StopMonitoringCommand}"
+                        FontSize="Caption"
+                        Text="停止监控"
+                        TextColor="White"
+                        WidthRequest="80" />
+
+                    <Button
+                        BackgroundColor="Blue"
+                        Command="{Binding RefreshDataCommand}"
+                        FontSize="Caption"
+                        Text="刷新"
+                        TextColor="White"
+                        WidthRequest="55" />
+
+                    <Button
+                        BackgroundColor="Purple"
+                        Command="{Binding ShowConfigurationCommand}"
+                        FontSize="Caption"
+                        Text="配置"
+                        TextColor="White"
+                        WidthRequest="55" />
+
+                    <Button
+                        BackgroundColor="DarkGreen"
+                        Command="{Binding ExportDataCommand}"
+                        FontSize="Caption"
+                        Text="导出"
+                        TextColor="White"
+                        WidthRequest="55" />
+                </StackLayout>
+
+                <!--  监控参数配置  -->
+                <StackLayout
+                    Grid.Row="1"
+                    Grid.ColumnSpan="3"
+                    Margin="0,10,0,0"
+                    Orientation="Horizontal"
+                    Spacing="20">
+                    <StackLayout Orientation="Horizontal" Spacing="5">
+                        <Label
+                            FontAttributes="Bold"
+                            Text="刷新间隔(秒):"
+                            VerticalOptions="Center" />
+                        <Entry
+                            Keyboard="Numeric"
+                            Text="{Binding RefreshInterval}"
+                            WidthRequest="60" />
+                    </StackLayout>
+
+                    <StackLayout Orientation="Horizontal" Spacing="5">
+                        <Label
+                            FontAttributes="Bold"
+                            Text="数据保存策略:"
+                            VerticalOptions="Center" />
+                        <Picker
+                            Title="选择保存策略"
+                            ItemsSource="{Binding DataRetentionOptions}"
+                            SelectedItem="{Binding SelectedDataRetentionOption}"
+                            WidthRequest="120" />
+                    </StackLayout>
+
+                    <StackLayout Orientation="Horizontal" Spacing="5">
+                        <CheckBox IsChecked="{Binding AutoRefreshEnabled}" />
+                        <Label
+                            FontAttributes="Bold"
+                            Text="自动刷新"
+                            VerticalOptions="Center" />
+                    </StackLayout>
+
+                    <StackLayout Orientation="Horizontal" Spacing="5">
+                        <Label
+                            FontAttributes="Bold"
+                            Text="设备连接:"
+                            VerticalOptions="Center" />
+                        <Ellipse
+                            Fill="{Binding DeviceConnectionStatusColor}"
+                            HeightRequest="10"
+                            VerticalOptions="Center"
+                            WidthRequest="10" />
+                        <Label
+                            FontAttributes="Bold"
+                            Text="{Binding DeviceConnectionStatus}"
+                            TextColor="{Binding DeviceConnectionStatusColor}"
+                            VerticalOptions="Center" />
+                    </StackLayout>
+                </StackLayout>
+            </Grid>
+        </Frame>
+
+        <!--  报警信息  -->
+        <Frame
+            Grid.Row="1"
+            Margin="5,0,5,5"
+            Padding="5"
+            BackgroundColor="LightCoral"
+            CornerRadius="5"
+            IsVisible="{Binding Alerts.Count, Converter={StaticResource IntToBoolConverter}}">
+            <StackLayout>
+                <StackLayout Orientation="Horizontal" Spacing="10">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="16"
+                        Text="报警信息"
+                        TextColor="White" />
+                    <Button
+                        BackgroundColor="DarkRed"
+                        Command="{Binding ClearAlertsCommand}"
+                        FontSize="12"
+                        HeightRequest="30"
+                        Text="清除"
+                        TextColor="White"
+                        WidthRequest="50" />
+                </StackLayout>
+
+                <CollectionView HeightRequest="100" ItemsSource="{Binding Alerts}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid
+                                Margin="2"
+                                Padding="5"
+                                BackgroundColor="White">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <Frame
+                                    Grid.Column="0"
+                                    Padding="5"
+                                    BackgroundColor="{Binding Severity, Converter={StaticResource AlertSeverityColorConverter}}"
+                                    CornerRadius="3"
+                                    HasShadow="False">
+                                    <Label
+                                        FontSize="10"
+                                        Text="{Binding Severity, Converter={StaticResource AlertSeverityTextConverter}}"
+                                        TextColor="Black" />
+                                </Frame>
+
+                                <Label
+                                    Grid.Column="1"
+                                    Margin="10,0,0,0"
+                                    FontSize="12"
+                                    Text="{Binding Message}"
+                                    TextColor="Black"
+                                    VerticalOptions="Center" />
+
+                                <Label
+                                    Grid.Column="2"
+                                    FontSize="10"
+                                    Text="{Binding TriggeredAt, StringFormat='{0:HH:mm:ss}'}"
+                                    TextColor="Gray"
+                                    VerticalOptions="Center" />
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </StackLayout>
+        </Frame>
+
+        <!--  实时数据显示  -->
+        <Grid Grid.Row="2" Margin="5,0,5,5">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!--  实时数据列表  -->
+            <Frame
+                Grid.Column="0"
+                Margin="0,0,5,0"
+                Padding="5"
+                BackgroundColor="LawnGreen"
+                CornerRadius="5">
+                <StackLayout>
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="18"
+                        HorizontalOptions="Center"
+                        Text="实时数据" />
+
+                    <CollectionView x:Name="RealTimeDataCollectionView" ItemsSource="{Binding RealTimeData}">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid
+                                    Margin="5"
+                                    Padding="10"
+                                    BackgroundColor="LightGray">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <!--  数据点名称  -->
+                                    <Label
+                                        Grid.Row="0"
+                                        Grid.Column="0"
+                                        FontAttributes="Bold"
+                                        FontSize="16"
+                                        Text="{Binding Name}" />
+
+                                    <!--  数据质量  -->
+                                    <Frame
+                                        Grid.Row="0"
+                                        Grid.Column="1"
+                                        Margin="10,0,0,0"
+                                        Padding="5,2"
+                                        BackgroundColor="{Binding Quality, Converter={StaticResource DataQualityColorConverter}}"
+                                        CornerRadius="10"
+                                        HasShadow="False">
+                                        <Label
+                                            FontSize="10"
+                                            Text="{Binding Quality, Converter={StaticResource DataQualityTextConverter}}"
+                                            TextColor="Black" />
+                                    </Frame>
+
+                                    <!--  时间戳  -->
+                                    <Label
+                                        Grid.Row="0"
+                                        Grid.Column="2"
+                                        Margin="10,0,0,0"
+                                        FontSize="12"
+                                        Text="{Binding Timestamp, StringFormat='{0:HH:mm:ss}'}"
+                                        TextColor="Black" />
+
+                                    <!--  数值和单位  -->
+                                    <StackLayout
+                                        Grid.Row="1"
+                                        Grid.ColumnSpan="3"
+                                        Margin="0,5,0,0"
+                                        Orientation="Horizontal"
+                                        Spacing="5">
+                                        <Label
+                                            FontAttributes="Bold"
+                                            FontSize="14"
+                                            Text="数值:" />
+                                        <Label
+                                            FontAttributes="Bold"
+                                            FontSize="20"
+                                            Text="{Binding Value}"
+                                            TextColor="DarkBlue" />
+                                        <Label
+                                            FontSize="14"
+                                            IsVisible="{Binding Unit, Converter={StaticResource StringNotEmptyConverter}}"
+                                            Text="{Binding Unit}"
+                                            TextColor="Black" />
+
+                                        <!--  趋势指示器  -->
+                                        <Label
+                                            Margin="10,0,0,0"
+                                            FontAttributes="Bold"
+                                            FontSize="16"
+                                            Text="{Binding TrendIndicator}"
+                                            TextColor="{Binding TrendColor}"
+                                            VerticalOptions="Center" />
+                                    </StackLayout>
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+
+                        <CollectionView.EmptyView>
+                            <StackLayout
+                                Padding="50"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center">
+                                <Label
+                                    FontSize="16"
+                                    HorizontalOptions="Center"
+                                    Text="暂无实时数据"
+                                    TextColor="Gray" />
+                                <Label
+                                    Margin="0,10,0,0"
+                                    FontSize="14"
+                                    HorizontalOptions="Center"
+                                    Text="请选择设备并开始监控"
+                                    TextColor="LightGray" />
+                            </StackLayout>
+                        </CollectionView.EmptyView>
+                    </CollectionView>
+                </StackLayout>
+            </Frame>
+
+            <!--  设备详情和统计信息  -->
+            <Frame
+                Grid.Column="1"
+                Margin="5,0,0,0"
+                Padding="10"
+                BackgroundColor="LightBlue"
+                CornerRadius="10">
+                <StackLayout>
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="16"
+                        HorizontalOptions="Center"
+                        Text="设备详情" />
+
+                    <StackLayout IsVisible="{Binding SelectedDevice, Converter={StaticResource ObjectNotNullConverter}}" Spacing="10">
+                        <StackLayout Orientation="Horizontal" Spacing="5">
+                            <Label FontAttributes="Bold" Text="设备名称:" />
+                            <Label Text="{Binding SelectedDevice.Name}" />
+                        </StackLayout>
+
+                        <StackLayout Orientation="Horizontal" Spacing="5">
+                            <Label FontAttributes="Bold" Text="设备型号:" />
+                            <Label Text="{Binding SelectedDevice.Model}" />
+                        </StackLayout>
+
+                        <StackLayout Orientation="Horizontal" Spacing="5">
+                            <Label FontAttributes="Bold" Text="通信协议:" />
+                            <Label Text="{Binding SelectedDevice.ProtocolType}" />
+                        </StackLayout>
+
+                        <StackLayout Orientation="Horizontal" Spacing="5">
+                            <Label FontAttributes="Bold" Text="设备状态:" />
+                            <Label Text="{Binding SelectedDevice.Status, Converter={StaticResource DeviceStatusTextConverter}}" TextColor="{Binding SelectedDevice.Status, Converter={StaticResource DeviceStatusColorConverter}}" />
+                        </StackLayout>
+
+                        <Line
+                            Margin="0,10"
+                            BackgroundColor="Gray"
+                            HeightRequest="1" />
+
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="14"
+                            HorizontalOptions="Center"
+                            Text="监控统计" />
+
+                        <StackLayout Orientation="Horizontal" Spacing="5">
+                            <Label FontAttributes="Bold" Text="数据点数量:" />
+                            <Label Text="{Binding RealTimeData.Count}" />
+                        </StackLayout>
+
+                        <StackLayout Orientation="Horizontal" Spacing="5">
+                            <Label FontAttributes="Bold" Text="报警数量:" />
+                            <Label Text="{Binding Alerts.Count}" TextColor="Red" />
+                        </StackLayout>
+
+                        <StackLayout Orientation="Horizontal" Spacing="5">
+                            <Label FontAttributes="Bold" Text="监控时长:" />
+                            <Label Text="{Binding MonitoringDuration}" />
+                        </StackLayout>
+
+                        <StackLayout Orientation="Horizontal" Spacing="5">
+                            <Label FontAttributes="Bold" Text="最后更新:" />
+                            <Label Text="{Binding LastUpdateTime, StringFormat='{0:HH:mm:ss}'}" />
+                        </StackLayout>
+
+                        <Line
+                            Margin="0,10"
+                            BackgroundColor="Gray"
+                            HeightRequest="1" />
+
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="14"
+                            HorizontalOptions="Center"
+                            Text="数据质量统计" />
+
+                        <StackLayout Orientation="Horizontal" Spacing="5">
+                            <Label
+                                FontAttributes="Bold"
+                                Text="良好:"
+                                TextColor="Green" />
+                            <Label Text="{Binding GoodQualityCount}" TextColor="Green" />
+                        </StackLayout>
+
+                        <StackLayout Orientation="Horizontal" Spacing="5">
+                            <Label
+                                FontAttributes="Bold"
+                                Text="异常:"
+                                TextColor="Red" />
+                            <Label Text="{Binding BadQualityCount}" TextColor="Red" />
+                        </StackLayout>
+
+                        <StackLayout Orientation="Horizontal" Spacing="5">
+                            <Label
+                                FontAttributes="Bold"
+                                Text="不确定:"
+                                TextColor="Orange" />
+                            <Label Text="{Binding UncertainQualityCount}" TextColor="Orange" />
+                        </StackLayout>
+                    </StackLayout>
+
+                    <Label
+                        HorizontalOptions="Center"
+                        IsVisible="{Binding SelectedDevice, Converter={StaticResource ObjectNotNullConverter}, ConverterParameter=Invert}"
+                        Text="请选择设备"
+                        TextColor="Gray"
+                        VerticalOptions="Center" />
+                </StackLayout>
+            </Frame>
+        </Grid>
+
+        <!--  加载指示器  -->
+        <ActivityIndicator
+            Grid.Row="2"
+            HorizontalOptions="Center"
+            IsRunning="{Binding IsLoading}"
+            IsVisible="{Binding IsLoading}"
+            VerticalOptions="Center"
+            Color="Blue" />
+    </Grid>
+</ContentPage>

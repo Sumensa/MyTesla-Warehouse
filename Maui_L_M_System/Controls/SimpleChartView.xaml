@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView x:Class="Maui_L_M_System.Controls.SimpleChartView"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:Maui_L_M_System.ViewModels">
+
+    <Border BackgroundColor="White" 
+            Padding="15" 
+            Stroke="LightGray"
+            StrokeThickness="1">
+        <Border.StrokeShape>
+            <RoundRectangle CornerRadius="8" />
+        </Border.StrokeShape>
+        
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            
+            <!-- 图表标题 -->
+            <Label Grid.Row="0" 
+                   Text="{Binding ChartTitle}" 
+                   FontSize="16" 
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   Margin="0,0,0,10" />
+            
+            <!-- 图表内容区域 -->
+            <Grid Grid.Row="1" 
+                  MinimumHeightRequest="200"
+                  BackgroundColor="#F8F9FA">
+                
+                <!-- 坐标轴 -->
+                <Grid>
+                    <!-- Y轴 -->
+                    <BoxView Color="Gray" 
+                             WidthRequest="1" 
+                             HorizontalOptions="Start"
+                             Margin="30,10,0,30" />
+                    
+                    <!-- X轴 -->
+                    <BoxView Color="Gray" 
+                             HeightRequest="1" 
+                             VerticalOptions="End"
+                             Margin="30,0,10,30" />
+                    
+                    <!-- Y轴标签 -->
+                    <Label Text="数值" 
+                           FontSize="12" 
+                           Rotation="270"
+                           HorizontalOptions="Start"
+                           VerticalOptions="Center"
+                           Margin="5,0,0,0" />
+                    
+                    <!-- X轴标签 -->
+                    <Label Text="时间" 
+                           FontSize="12" 
+                           HorizontalOptions="Center"
+                           VerticalOptions="End"
+                           Margin="0,0,0,5" />
+                </Grid>
+                
+                <!-- 数据点显示 -->
+                <CollectionView ItemsSource="{Binding ChartData}" 
+                              Margin="40,20,20,40">
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout Orientation="Horizontal" 
+                                         ItemSpacing="5" />
+                    </CollectionView.ItemsLayout>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="viewmodels:ChartDataPoint">
+                            <StackLayout VerticalOptions="End" 
+                                       HorizontalOptions="Center"
+                                       Spacing="2">
+                                <!-- 数据点 -->
+                                <Ellipse Fill="DodgerBlue" 
+                                       WidthRequest="6" 
+                                       HeightRequest="6" />
+                                <!-- 数值标签 -->
+                                <Label Text="{Binding YValue, StringFormat='{0:F1}'}" 
+                                     FontSize="8" 
+                                     HorizontalOptions="Center"
+                                     Rotation="45" />
+                            </StackLayout>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Grid>
+            
+            <!-- 图表说明 -->
+            <StackLayout Grid.Row="2" 
+                       Orientation="Horizontal" 
+                       HorizontalOptions="Center"
+                       Margin="0,10,0,0">
+                <Label Text="📊" FontSize="14" />
+                <Label Text="{Binding DataPointCount, StringFormat='数据点: {0}'}" 
+                     FontSize="12" 
+                     Margin="5,0" />
+                <Label Text="|" FontSize="12" TextColor="Gray" />
+                <Label Text="{Binding TimeRange}" 
+                     FontSize="12" 
+                     Margin="5,0" />
+            </StackLayout>
+        </Grid>
+    </Border>
+</ContentView>

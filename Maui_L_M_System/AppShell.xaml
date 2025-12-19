@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="Maui_L_M_System.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:Maui_L_M_System.Pages"
+    Title="实验室管理系统"
+    Shell.FlyoutBehavior="Disabled">
+
+    <TabBar>
+        <ShellContent
+            Title="首页"
+            ContentTemplate="{DataTemplate local:MainPage}"
+            Route="MainPage" />
+
+        <ShellContent
+            Title="设备管理"
+            ContentTemplate="{DataTemplate local:EquipmentPage}"
+            Route="EquipmentPage" />
+
+        <ShellContent
+            Title="实时监控"
+            ContentTemplate="{DataTemplate local:MonitoringPage}"
+            Route="MonitoringPage" />
+
+        <ShellContent
+            Title="数据管理"
+            ContentTemplate="{DataTemplate local:DataManagementPage}"
+            Route="DataManagementPage" />
+
+        <ShellContent
+            Title="数据分析"
+            ContentTemplate="{DataTemplate local:DataAnalysisPage}"
+            Route="DataAnalysisPage" />
+            
+        <!-- 权限管理页面 -->
+        <ShellContent
+            Title="用户管理"
+            ContentTemplate="{DataTemplate local:UserManagementPage}"
+            Route="UserManagementPage" />
+            
+        <ShellContent
+            Title="角色管理"
+            ContentTemplate="{DataTemplate local:RoleManagementPage}"
+            Route="RoleManagementPage" />
+            
+        <ShellContent
+            Title="权限管理"
+            ContentTemplate="{DataTemplate local:PermissionManagementPage}"
+            Route="PermissionManagementPage" />
+    </TabBar>
+
+</Shell>

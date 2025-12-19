@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="Maui_L_M_System.Pages.ConfigurationPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:converters="clr-namespace:Maui_L_M_System.Converters"
+             Title="系统配置">
+    
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:InvertedBoolConverter x:Key="InvertedBoolConverter"/>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+    <ScrollView>
+        <StackLayout Padding="20">
+            <Label Text="系统配置管理" 
+                   FontSize="24" 
+                   FontAttributes="Bold" 
+                   HorizontalOptions="Center" 
+                   Margin="0,0,0,20"/>
+
+            <!-- 通信配置 -->
+            <Frame BackgroundColor="LightBlue" Padding="15" Margin="0,10">
+                <StackLayout>
+                    <Label Text="通信配置" FontSize="18" FontAttributes="Bold"/>
+                    
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+                        <Label Grid.Row="0" Grid.Column="0" Text="默认超时时间(ms):" VerticalOptions="Center"/>
+                        <Entry Grid.Row="0" Grid.Column="1" Text="{Binding DefaultTimeout}" Placeholder="5000" Keyboard="Numeric"/>
+                        
+                        <Label Grid.Row="1" Grid.Column="0" Text="重试次数:" VerticalOptions="Center"/>
+                        <Entry Grid.Row="1" Grid.Column="1" Text="{Binding RetryCount}" Placeholder="3" Keyboard="Numeric"/>
+                        
+                        <Label Grid.Row="2" Grid.Column="0" Text="重试延迟(ms):" VerticalOptions="Center"/>
+                        <Entry Grid.Row="2" Grid.Column="1" Text="{Binding RetryDelay}" Placeholder="1000" Keyboard="Numeric"/>
+                    </Grid>
+                </StackLayout>
+            </Frame>
+
+            <!-- 监控配置 -->
+            <Frame BackgroundColor="LightGreen" Padding="15" Margin="0,10">
+                <StackLayout>
+                    <Label Text="监控配置" FontSize="18" FontAttributes="Bold"/>
+                    
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+                        <Label Grid.Row="0" Grid.Column="0" Text="扫描间隔:" VerticalOptions="Center"/>
+                        <Entry Grid.Row="0" Grid.Column="1" Text="{Binding ScanInterval}" Placeholder="00:01:00"/>
+                        
+                        <Label Grid.Row="1" Grid.Column="0" Text="告警阈值:" VerticalOptions="Center"/>
+                        <Entry Grid.Row="1" Grid.Column="1" Text="{Binding AlertThreshold}" Placeholder="5" Keyboard="Numeric"/>
+                    </Grid>
+                </StackLayout>
+            </Frame>
+
+            <!-- 数据保留配置 -->
+            <Frame BackgroundColor="LightYellow" Padding="15" Margin="0,10">
+                <StackLayout>
+                    <Label Text="数据保留配置" FontSize="18" FontAttributes="Bold"/>
+                    
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+                        <Label Grid.Row="0" Grid.Column="0" Text="默认保留天数:" VerticalOptions="Center"/>
+                        <Entry Grid.Row="0" Grid.Column="1" Text="{Binding RetentionDays}" Placeholder="365" Keyboard="Numeric"/>
+                        
+                        <Label Grid.Row="1" Grid.Column="0" Text="清理间隔:" VerticalOptions="Center"/>
+                        <Entry Grid.Row="1" Grid.Column="1" Text="{Binding CleanupInterval}" Placeholder="24:00:00"/>
+                    </Grid>
+                </StackLayout>
+            </Frame>
+
+            <!-- 系统配置 -->
+            <Frame BackgroundColor="LightCoral" Padding="15" Margin="0,10">
+                <StackLayout>
+                    <Label Text="系统配置" FontSize="18" FontAttributes="Bold"/>
+                    
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+                        <Label Grid.Row="0" Grid.Column="0" Text="自动备份:" VerticalOptions="Center"/>
+                        <Switch Grid.Row="0" Grid.Column="1" IsToggled="{Binding AutoBackup}"/>
+                        
+                        <Label Grid.Row="1" Grid.Column="0" Text="备份间隔:" VerticalOptions="Center"/>
+                        <Entry Grid.Row="1" Grid.Column="1" Text="{Binding BackupInterval}" Placeholder="12:00:00"/>
+                        
+                        <Label Grid.Row="2" Grid.Column="0" Text="最大备份文件数:" VerticalOptions="Center"/>
+                        <Entry Grid.Row="2" Grid.Column="1" Text="{Binding MaxBackupFiles}" Placeholder="10" Keyboard="Numeric"/>
+                    </Grid>
+                </StackLayout>
+            </Frame>
+
+            <!-- 操作按钮 -->
+            <StackLayout Orientation="Horizontal" HorizontalOptions="Center" Margin="0,20">
+                <Button Text="加载配置" 
+                        BackgroundColor="Blue" 
+                        TextColor="White" 
+                        Command="{Binding LoadConfigCommand}"
+                        IsEnabled="{Binding IsLoading, Converter={StaticResource InvertedBoolConverter}}"
+                        Margin="5"/>
+                <Button Text="保存配置" 
+                        BackgroundColor="Green" 
+                        TextColor="White" 
+                        Command="{Binding SaveConfigCommand}"
+                        IsEnabled="{Binding IsSaving, Converter={StaticResource InvertedBoolConverter}}"
+                        Margin="5"/>
+                <Button Text="重置默认" 
+                        BackgroundColor="Orange" 
+                        TextColor="White" 
+                        Command="{Binding ResetConfigCommand}"
+                        IsEnabled="{Binding IsLoading, Converter={StaticResource InvertedBoolConverter}}"
+                        Margin="5"/>
+            </StackLayout>
+
+            <!-- 状态显示 -->
+            <Label Text="{Binding StatusMessage}" 
+                   HorizontalOptions="Center" 
+                   Margin="0,10"
+                   FontAttributes="Italic"/>
+                   
+            <!-- 加载指示器 -->
+            <ActivityIndicator IsVisible="{Binding IsLoading}"
+                              IsRunning="{Binding IsLoading}"
+                              Color="Blue"
+                              VerticalOptions="Center"
+                              HorizontalOptions="Center"
+                              Margin="0,10"/>
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

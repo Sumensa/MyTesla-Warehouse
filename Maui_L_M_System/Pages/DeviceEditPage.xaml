@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Maui_L_M_System.Pages.DeviceEditPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="{Binding PageTitle}">
+
+    <ScrollView>
+        <StackLayout Padding="20" Spacing="15">
+            <!--  设备基本信息  -->
+            <Frame
+                Padding="15"
+                BackgroundColor="LightBlue"
+                CornerRadius="10">
+                <StackLayout Spacing="15">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="18"
+                        Text="设备基本信息" />
+
+                    <StackLayout>
+                        <Label FontAttributes="Bold" Text="设备名称 *" />
+                        <Entry
+                            MaxLength="100"
+                            Placeholder="请输入设备名称"
+                            Text="{Binding Device.Name}" />
+                    </StackLayout>
+
+                    <StackLayout>
+                        <Label FontAttributes="Bold" Text="设备型号 *" />
+                        <Entry
+                            MaxLength="100"
+                            Placeholder="请输入设备型号"
+                            Text="{Binding Device.Model}" />
+                    </StackLayout>
+
+                    <StackLayout>
+                        <Label FontAttributes="Bold" Text="序列号 *" />
+                        <Entry
+                            MaxLength="50"
+                            Placeholder="请输入序列号"
+                            Text="{Binding Device.SerialNumber}" />
+                    </StackLayout>
+
+                    <StackLayout>
+                        <Label FontAttributes="Bold" Text="设备描述" />
+                        <Editor
+                            HeightRequest="80"
+                            MaxLength="500"
+                            Placeholder="请输入设备描述（可选）"
+                            Text="{Binding Device.Description}" />
+                    </StackLayout>
+                </StackLayout>
+            </Frame>
+
+            <!--  通信配置  -->
+            <Frame
+                Padding="15"
+                BackgroundColor="LightGreen"
+                CornerRadius="10">
+                <StackLayout Spacing="15">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="18"
+                        Text="通信配置" />
+
+                    <StackLayout>
+                        <Label FontAttributes="Bold" Text="通信协议 *" />
+                        <Picker
+                            Title="选择通信协议"
+                            ItemsSource="{Binding CommunicationProtocolOptions}"
+                            SelectedItem="{Binding Device.ProtocolType}" />
+                    </StackLayout>
+
+                    <StackLayout>
+                        <Label FontAttributes="Bold" Text="设备状态" />
+                        <Picker
+                            Title="选择设备状态"
+                            ItemsSource="{Binding DeviceStatusOptions}"
+                            SelectedItem="{Binding Device.Status}" />
+                        <Label
+                            FontSize="12"
+                            Text="{Binding Device.Status, StringFormat='当前状态: {0}'}"
+                            TextColor="Gray" />
+                    </StackLayout>
+                </StackLayout>
+            </Frame>
+
+            <!--  连接参数  -->
+            <Frame
+                Padding="15"
+                BackgroundColor="LightGreen"
+                CornerRadius="10">
+                <StackLayout Spacing="15">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="18"
+                        Text="连接参数" />
+
+                    <StackLayout>
+                        <Label FontAttributes="Bold" Text="IP地址 *" />
+                        <Entry
+                            Keyboard="Numeric"
+                            Placeholder="请输入IP地址 (如: 192.168.1.100)"
+                            Text="{Binding IpAddress}" />
+                    </StackLayout>
+
+                    <StackLayout>
+                        <Label FontAttributes="Bold" Text="端口号 *" />
+                        <Entry
+                            Keyboard="Numeric"
+                            Placeholder="请输入端口号 (如: 502)"
+                            Text="{Binding Port}" />
+                    </StackLayout>
+
+                    <StackLayout>
+                        <Label FontAttributes="Bold" Text="超时时间 (毫秒)" />
+                        <Entry
+                            Keyboard="Numeric"
+                            Placeholder="请输入超时时间 (如: 5000)"
+                            Text="{Binding Timeout}" />
+                    </StackLayout>
+                </StackLayout>
+            </Frame>
+
+            <!--  操作按钮  -->
+            <Grid
+                Margin="0,20,0,0"
+                ColumnDefinitions="*,*"
+                ColumnSpacing="15">
+                <Button
+                    Grid.Column="0"
+                    BackgroundColor="Gray"
+                    Command="{Binding CancelCommand}"
+                    HeightRequest="50"
+                    Text="取消"
+                    TextColor="White" />
+
+                <Button
+                    Grid.Column="1"
+                    BackgroundColor="Green"
+                    Command="{Binding SaveCommand}"
+                    HeightRequest="50"
+                    Text="{Binding SaveButtonText}"
+                    TextColor="White" />
+            </Grid>
+            <!--  加载指示器  -->
+            <ActivityIndicator
+                HorizontalOptions="Center"
+                IsRunning="{Binding IsSaving}"
+                IsVisible="{Binding IsSaving}"
+                VerticalOptions="Center"
+                Color="Blue" />
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

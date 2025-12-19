@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Maui_L_M_System.Pages.LoginPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="用户登录">
+    <VerticalStackLayout
+        Padding="20"
+        HorizontalOptions="Center"
+        Spacing="20"
+        VerticalOptions="Center"
+        WidthRequest="300">
+
+        <Label
+            Margin="0,0,0,20"
+            FontSize="24"
+            HorizontalOptions="Center"
+            Text="实验室管理系统" />
+
+        <Entry
+            x:Name="UsernameEntry"
+            HorizontalOptions="Fill"
+            Placeholder="请输入用户名"
+            Text="admin" />
+
+        <Entry
+            x:Name="PasswordEntry"
+            HorizontalOptions="Fill"
+            IsPassword="True"
+            Placeholder="请输入密码"
+            Text="admin123" />
+
+        <Button
+            x:Name="LoginButton"
+            Clicked="OnLoginClicked"
+            HorizontalOptions="Fill"
+            Text="登录" />
+
+        <Label
+            x:Name="ErrorLabel"
+            HorizontalOptions="Center"
+            IsVisible="False"
+            Text=""
+            TextColor="Red" />
+    </VerticalStackLayout>
+</ContentPage>

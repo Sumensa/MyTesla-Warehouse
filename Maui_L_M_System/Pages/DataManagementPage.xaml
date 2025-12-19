@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Maui_L_M_System.Pages.DataManagementPage"
+             Title="数据管理">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        
+        <!-- 数据操作栏 -->
+        <HorizontalStackLayout Grid.Row="0" Padding="10" Spacing="10">
+            <Button Text="刷新数据" Clicked="OnRefreshClicked"/>
+            <Button Text="导出数据" Clicked="OnExportClicked"/>
+            <Button Text="删除选中" Clicked="OnDeleteSelectedClicked"/>
+        </HorizontalStackLayout>
+        
+        <!-- 数据统计 -->
+        <Frame Grid.Row="1" Padding="10" Margin="10,0">
+            <HorizontalStackLayout Spacing="20">
+                <Label x:Name="TotalRecordsLabel" Text="总记录数: 0"/>
+                <Label x:Name="TodayRecordsLabel" Text="今日记录: 0"/>
+            </HorizontalStackLayout>
+        </Frame>
+        
+        <!-- 数据列表 -->
+        <ListView Grid.Row="2" x:Name="DataListView" HasUnevenRows="True" SelectionMode="Single">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <ViewCell>
+                        <Grid Padding="10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <StackLayout Grid.Column="0" VerticalOptions="Center">
+                                <Label Text="{Binding Title}" FontAttributes="Bold"/>
+                                <Label Text="{Binding Description}" TextColor="Gray"/>
+                                <Label Text="{Binding Timestamp, StringFormat='时间: {0:yyyy-MM-dd HH:mm:ss}'}" TextColor="Gray"/>
+                            </StackLayout>
+                            
+                            <Button Grid.Column="1" Text="详情" 
+                                    Clicked="OnViewDetailsClicked"
+                                    CommandParameter="{Binding .}"
+                                    BackgroundColor="Blue"
+                                    TextColor="White"/>
+                        </Grid>
+                    </ViewCell>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</ContentPage>

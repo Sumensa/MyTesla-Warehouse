@@ -1,0 +1,524 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Maui_L_M_System.Pages.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+    <Grid Padding="16" RowDefinitions="Auto, *">
+        <!--  顶部Logo + 功能按钮  -->
+        <Grid
+            Grid.Row="0"
+            ColumnDefinitions="*, Auto, Auto, Auto"
+            ColumnSpacing="16">
+            <HorizontalStackLayout>
+                <BoxView
+                    BackgroundColor="#2563EB"
+                    CornerRadius="4"
+                    HeightRequest="24"
+                    WidthRequest="24" />
+                <Label
+                    Margin="8,0,0,0"
+                    FontAttributes="Bold"
+                    FontSize="18"
+                    Text="Periga"
+                    TextColor="White" />
+            </HorizontalStackLayout>
+            <BoxView
+                Grid.Column="1"
+                BackgroundColor="#334155"
+                CornerRadius="4"
+                HeightRequest="24"
+                WidthRequest="24" />
+            <BoxView
+                Grid.Column="2"
+                BackgroundColor="#64748B"
+                CornerRadius="12"
+                HeightRequest="24"
+                WidthRequest="24" />
+            <BoxView
+                Grid.Column="3"
+                BackgroundColor="#334155"
+                CornerRadius="4"
+                HeightRequest="24"
+                WidthRequest="24" />
+        </Grid>
+
+        <!--  核心内容区  -->
+        <ScrollView Grid.Row="1" VerticalOptions="FillAndExpand">
+            <VerticalStackLayout Padding="10" Spacing="20">
+                <!--  顶部数据卡片行（替换为FlexLayout实现换行，解决Wrap报错）  -->
+                <FlexLayout
+                    Direction="Row"
+                    HorizontalOptions="FillAndExpand"
+                    Wrap="Wrap">
+                    <!--  卡片1  -->
+                    <Frame
+                        Padding="16"
+                        BackgroundColor="#2563EB"
+                        CornerRadius="8"
+                        FlexLayout.Grow="1"
+                        MinimumWidthRequest="80">
+                        <VerticalStackLayout>
+                            <Label
+                                FontSize="12"
+                                Text="Perminuto"
+                                TextColor="White" />
+                            <Label
+                                Margin="0,4,0,0"
+                                FontAttributes="Bold"
+                                FontSize="24"
+                                Text="1468"
+                                TextColor="White" />
+                            <Label
+                                Margin="0,2,0,0"
+                                FontSize="10"
+                                Opacity="0.8"
+                                Text="Dadosins"
+                                TextColor="White" />
+                        </VerticalStackLayout>
+                    </Frame>
+                    <!--  卡片2  -->
+                    <Frame
+                        Padding="16"
+                        BackgroundColor="#1E293B"
+                        BorderColor="#334155"
+                        CornerRadius="8"
+                        FlexLayout.Grow="1"
+                        MinimumWidthRequest="80">
+                        <VerticalStackLayout>
+                            <Label
+                                FontSize="12"
+                                Text="Subarane"
+                                TextColor="White" />
+                            <Label
+                                Margin="0,4,0,0"
+                                FontAttributes="Bold"
+                                FontSize="24"
+                                Text="256"
+                                TextColor="White" />
+                            <Label
+                                Margin="0,2,0,0"
+                                FontSize="10"
+                                Opacity="0.8"
+                                Text="Opcisgo"
+                                TextColor="White" />
+                        </VerticalStackLayout>
+                    </Frame>
+                    <!--  卡片3  -->
+                    <Frame
+                        Padding="16"
+                        BackgroundColor="#0EA5E9"
+                        CornerRadius="8"
+                        FlexLayout.Grow="1"
+                        MinimumWidthRequest="80">
+                        <VerticalStackLayout>
+                            <Label
+                                FontSize="12"
+                                Text="Ruim"
+                                TextColor="White" />
+                            <Label
+                                Margin="0,4,0,0"
+                                FontAttributes="Bold"
+                                FontSize="24"
+                                Text="150"
+                                TextColor="White" />
+                            <Label
+                                Margin="0,2,0,0"
+                                FontSize="10"
+                                Opacity="0.8"
+                                Text="Clasmeto"
+                                TextColor="White" />
+                        </VerticalStackLayout>
+                    </Frame>
+                    <!--  卡片4  -->
+                    <Frame
+                        Padding="5"
+                        BackgroundColor="#3B82F6"
+                        CornerRadius="8"
+                        FlexLayout.Grow="1"
+                        MinimumWidthRequest="80">
+                        <VerticalStackLayout>
+                            <Label
+                                FontSize="12"
+                                Text="Pendimuto"
+                                TextColor="White" />
+                            <Label
+                                Margin="0,4,0,0"
+                                FontAttributes="Bold"
+                                FontSize="24"
+                                Text="18"
+                                TextColor="White" />
+                            <Label
+                                Margin="0,2,0,0"
+                                FontSize="10"
+                                Opacity="0.8"
+                                Text="Ovaderto"
+                                TextColor="White" />
+                        </VerticalStackLayout>
+                    </Frame>
+                    <!--  卡片5  -->
+                    <Frame
+                        Padding="16"
+                        BackgroundColor="#1E293B"
+                        BorderColor="#334155"
+                        CornerRadius="8"
+                        FlexLayout.Grow="1"
+                        MinimumWidthRequest="120">
+                        <VerticalStackLayout>
+                            <Label
+                                FontSize="12"
+                                Text="Funtaboas"
+                                TextColor="White" />
+                            <Label
+                                Margin="0,4,0,0"
+                                FontAttributes="Bold"
+                                FontSize="24"
+                                Text="430"
+                                TextColor="White" />
+                            <Label
+                                Margin="0,2,0,0"
+                                FontSize="10"
+                                Opacity="0.8"
+                                Text="Dravlaps"
+                                TextColor="White" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </FlexLayout>
+
+                <!--  图表+环形图+进度条区域  -->
+                <Grid ColumnDefinitions="*, *" ColumnSpacing="20">
+                    <!--  左侧折线图（修复AbsoluteLayout格式错误）  -->
+                    <Frame
+                        Grid.Column="0"
+                        Padding="16"
+                        BackgroundColor="White"
+                        CornerRadius="8">
+                        <VerticalStackLayout>
+                            <!--  折线图标题栏  -->
+                            <Grid ColumnDefinitions="*, Auto, Auto" ColumnSpacing="8">
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontSize="16"
+                                    Text="Desnaaior"
+                                    TextColor="#1E293B" />
+                                <Button
+                                    Grid.Column="1"
+                                    Padding="8,4"
+                                    BackgroundColor="#E2E8F0"
+                                    CornerRadius="4"
+                                    FontSize="10"
+                                    Text="Pentantum"
+                                    TextColor="#1E293B" />
+                                <Button
+                                    Grid.Column="2"
+                                    Padding="8,4"
+                                    BackgroundColor="#2563EB"
+                                    CornerRadius="4"
+                                    FontSize="10"
+                                    Text="Eommitata"
+                                    TextColor="White" />
+                            </Grid>
+
+                            <!--  折线图主体（AbsoluteLayout格式修正：用绝对像素定位）  -->
+                            <AbsoluteLayout
+                                Margin="0,16,0,0"
+                                HeightRequest="200"
+                                WidthRequest="300">
+                                <!--  坐标轴  -->
+                                <Path
+                                    AbsoluteLayout.LayoutBounds="0,0,300,200"
+                                    AbsoluteLayout.LayoutFlags="None"
+                                    Data="M 0,200 L 0,0 M 0,200 L 300,200"
+                                    Stroke="#E2E8F0"
+                                    StrokeThickness="1" />
+                                <!--  折线  -->
+                                <Path
+                                    AbsoluteLayout.LayoutBounds="0,0,300,200"
+                                    AbsoluteLayout.LayoutFlags="None"
+                                    Data="M 0,180 L 60,80 L 120,80 L 180,140 L 240,40 L 300,60"
+                                    Fill="Transparent"
+                                    Stroke="#2563EB"
+                                    StrokeThickness="2" />
+
+                                <!--  数据点：双层BoxView模拟「白心蓝边」  -->
+                                <!--  数据点1 (0,180)  -->
+                                <BoxView
+                                    AbsoluteLayout.LayoutBounds="0,180,-1,-1"
+                                    AbsoluteLayout.LayoutFlags="None"
+                                    BackgroundColor="#2563EB"
+                                    CornerRadius="4"
+                                    HeightRequest="8"
+                                    WidthRequest="8" />
+                                <BoxView
+                                    AbsoluteLayout.LayoutBounds="1,181,-1,-1"
+                                    AbsoluteLayout.LayoutFlags="None"
+                                    BackgroundColor="White"
+                                    CornerRadius="3"
+                                    HeightRequest="6"
+                                    WidthRequest="6" />
+                                <!--  数据点2 (60,80)  -->
+                                <BoxView
+                                    AbsoluteLayout.LayoutBounds="60,80,-1,-1"
+                                    AbsoluteLayout.LayoutFlags="None"
+                                    BackgroundColor="#2563EB"
+                                    CornerRadius="4"
+                                    HeightRequest="8"
+                                    WidthRequest="8" />
+                                <BoxView
+                                    AbsoluteLayout.LayoutBounds="61,81,-1,-1"
+                                    AbsoluteLayout.LayoutFlags="None"
+                                    BackgroundColor="White"
+                                    CornerRadius="3"
+                                    HeightRequest="6"
+                                    WidthRequest="6" />
+                                <!--  数据点3 (120,80)  -->
+                                <BoxView
+                                    AbsoluteLayout.LayoutBounds="120,80,-1,-1"
+                                    AbsoluteLayout.LayoutFlags="None"
+                                    BackgroundColor="#2563EB"
+                                    CornerRadius="4"
+                                    HeightRequest="8"
+                                    WidthRequest="8" />
+                                <BoxView
+                                    AbsoluteLayout.LayoutBounds="121,81,-1,-1"
+                                    AbsoluteLayout.LayoutFlags="None"
+                                    BackgroundColor="White"
+                                    CornerRadius="3"
+                                    HeightRequest="6"
+                                    WidthRequest="6" />
+                                <!--  数据点4 (180,140)  -->
+                                <BoxView
+                                    AbsoluteLayout.LayoutBounds="180,140,-1,-1"
+                                    AbsoluteLayout.LayoutFlags="None"
+                                    BackgroundColor="#2563EB"
+                                    CornerRadius="4"
+                                    HeightRequest="8"
+                                    WidthRequest="8" />
+                                <BoxView
+                                    AbsoluteLayout.LayoutBounds="181,141,-1,-1"
+                                    AbsoluteLayout.LayoutFlags="None"
+                                    BackgroundColor="White"
+                                    CornerRadius="3"
+                                    HeightRequest="6"
+                                    WidthRequest="6" />
+                                <!--  数据点5 (240,40)  -->
+                                <BoxView
+                                    AbsoluteLayout.LayoutBounds="240,40,-1,-1"
+                                    AbsoluteLayout.LayoutFlags="None"
+                                    BackgroundColor="#2563EB"
+                                    CornerRadius="4"
+                                    HeightRequest="8"
+                                    WidthRequest="8" />
+                                <BoxView
+                                    AbsoluteLayout.LayoutBounds="241,41,-1,-1"
+                                    AbsoluteLayout.LayoutFlags="None"
+                                    BackgroundColor="White"
+                                    CornerRadius="3"
+                                    HeightRequest="6"
+                                    WidthRequest="6" />
+                                <!--  数据点6 (300,60)  -->
+                                <BoxView
+                                    AbsoluteLayout.LayoutBounds="300,60,-1,-1"
+                                    AbsoluteLayout.LayoutFlags="None"
+                                    BackgroundColor="#2563EB"
+                                    CornerRadius="4"
+                                    HeightRequest="8"
+                                    WidthRequest="8" />
+                                <BoxView
+                                    AbsoluteLayout.LayoutBounds="301,61,-1,-1"
+                                    AbsoluteLayout.LayoutFlags="None"
+                                    BackgroundColor="White"
+                                    CornerRadius="3"
+                                    HeightRequest="6"
+                                    WidthRequest="6" />
+
+                                <!--  X轴刻度文字  -->
+                                <Label
+                                    AbsoluteLayout.LayoutBounds="0,210,-1,-1"
+                                    AbsoluteLayout.LayoutFlags="None"
+                                    FontSize="10"
+                                    Text="10.5%"
+                                    TextColor="#64748B" />
+                                <Label
+                                    AbsoluteLayout.LayoutBounds="60,210,-1,-1"
+                                    AbsoluteLayout.LayoutFlags="None"
+                                    FontSize="10"
+                                    Text="11%"
+                                    TextColor="#64748B" />
+                                <Label
+                                    AbsoluteLayout.LayoutBounds="120,210,-1,-1"
+                                    AbsoluteLayout.LayoutFlags="None"
+                                    FontSize="10"
+                                    Text="13%"
+                                    TextColor="#64748B" />
+                                <Label
+                                    AbsoluteLayout.LayoutBounds="180,210,-1,-1"
+                                    AbsoluteLayout.LayoutFlags="None"
+                                    FontSize="10"
+                                    Text="50%"
+                                    TextColor="#64748B" />
+                                <Label
+                                    AbsoluteLayout.LayoutBounds="240,210,-1,-1"
+                                    AbsoluteLayout.LayoutFlags="None"
+                                    FontSize="10"
+                                    Text="20%"
+                                    TextColor="#64748B" />
+                                <Label
+                                    AbsoluteLayout.LayoutBounds="300,210,-1,-1"
+                                    AbsoluteLayout.LayoutFlags="None"
+                                    FontSize="10"
+                                    Text="14%"
+                                    TextColor="#64748B" />
+                            </AbsoluteLayout>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!--  右侧环形图+进度条  -->
+                    <VerticalStackLayout Grid.Column="1" Spacing="20">
+                        <!--  环形图  -->
+                        <Frame
+                            Padding="16"
+                            BackgroundColor="White"
+                            CornerRadius="8">
+                            <VerticalStackLayout HorizontalOptions="Center" Spacing="12">
+                                <Grid HeightRequest="150" WidthRequest="150">
+                                    <!--  底层灰色圆环  -->
+                                    <BoxView
+                                        BackgroundColor="#E2E8F0"
+                                        CornerRadius="75"
+                                        HeightRequest="150"
+                                        WidthRequest="150" />
+                                    <!--  上层蓝色小扇形（7%占比）  -->
+                                    <Path
+                                        Data="M 75,75 L 75,30 A 45,45 0 0,1 100,30 Z"
+                                        Fill="#2563EB"
+                                        HorizontalOptions="Center"
+                                        VerticalOptions="Center" />
+                                    <!--  中间白色圆形  -->
+                                    <BoxView
+                                        BackgroundColor="White"
+                                        CornerRadius="60"
+                                        HeightRequest="120"
+                                        HorizontalOptions="Center"
+                                        VerticalOptions="Center"
+                                        WidthRequest="120" />
+                                </Grid>
+                                <Label
+                                    FontAttributes="Bold"
+                                    FontSize="24"
+                                    HorizontalOptions="Center"
+                                    Text="7%"
+                                    TextColor="#1E293B" />
+                                <!--  环形图说明  -->
+                                <HorizontalStackLayout HorizontalOptions="Center" Spacing="8">
+                                    <BoxView
+                                        BackgroundColor="#2563EB"
+                                        CornerRadius="2"
+                                        HeightRequest="8"
+                                        WidthRequest="8" />
+                                    <Label
+                                        FontSize="10"
+                                        Text="Criamm (7%)"
+                                        TextColor="#64748B" />
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+                        </Frame>
+
+                        <!--  进度条区域  -->
+                        <Frame
+                            Padding="16"
+                            BackgroundColor="White"
+                            CornerRadius="8">
+                            <VerticalStackLayout>
+                                <Grid ColumnDefinitions="*, Auto" ColumnSpacing="8">
+                                    <Label
+                                        FontAttributes="Bold"
+                                        FontSize="16"
+                                        Text="Perigna"
+                                        TextColor="#1E293B" />
+                                    <Label
+                                        Grid.Column="1"
+                                        FontSize="10"
+                                        Text="Exames #4"
+                                        TextColor="#64748B" />
+                                </Grid>
+                                <!--  进度条1  -->
+                                <HorizontalStackLayout
+                                    Margin="0,8,0,0"
+                                    Spacing="8"
+                                    VerticalOptions="Center">
+                                    <Label
+                                        FontSize="10"
+                                        Text="18.13%"
+                                        TextColor="#64748B"
+                                        WidthRequest="50" />
+                                    <Frame
+                                        Padding="0"
+                                        BackgroundColor="#E2E8F0"
+                                        CornerRadius="4"
+                                        HeightRequest="8"
+                                        HorizontalOptions="FillAndExpand">
+                                        <ProgressBar
+                                            BackgroundColor="Transparent"
+                                            HeightRequest="8"
+                                            HorizontalOptions="FillAndExpand"
+                                            Progress="0.18"
+                                            ProgressColor="#2563EB" />
+                                    </Frame>
+                                </HorizontalStackLayout>
+                                <!--  进度条2  -->
+                                <HorizontalStackLayout
+                                    Margin="0,8,0,0"
+                                    Spacing="8"
+                                    VerticalOptions="Center">
+                                    <Label
+                                        FontSize="10"
+                                        Text="78.05%"
+                                        TextColor="#64748B"
+                                        WidthRequest="50" />
+                                    <Frame
+                                        Padding="0"
+                                        BackgroundColor="#E2E8F0"
+                                        CornerRadius="4"
+                                        HeightRequest="8"
+                                        HorizontalOptions="FillAndExpand">
+                                        <ProgressBar
+                                            BackgroundColor="Transparent"
+                                            HeightRequest="8"
+                                            HorizontalOptions="FillAndExpand"
+                                            Progress="0.78"
+                                            ProgressColor="#2563EB" />
+                                    </Frame>
+                                </HorizontalStackLayout>
+                                <!--  进度条3  -->
+                                <HorizontalStackLayout
+                                    Margin="0,8,0,0"
+                                    Spacing="8"
+                                    VerticalOptions="Center">
+                                    <Label
+                                        FontSize="10"
+                                        Text="18.24%"
+                                        TextColor="#64748B"
+                                        WidthRequest="50" />
+                                    <Frame
+                                        Padding="0"
+                                        BackgroundColor="#E2E8F0"
+                                        CornerRadius="4"
+                                        HeightRequest="8"
+                                        HorizontalOptions="FillAndExpand">
+                                        <ProgressBar
+                                            BackgroundColor="Transparent"
+                                            HeightRequest="8"
+                                            HorizontalOptions="FillAndExpand"
+                                            Progress="0.18"
+                                            ProgressColor="#2563EB" />
+                                    </Frame>
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+                        </Frame>
+                    </VerticalStackLayout>
+                </Grid>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+
+</ContentPage>

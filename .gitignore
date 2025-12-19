@@ -1,0 +1,23 @@
+# 1. 编译输出目录
+bin/
+obj/
+
+# 5. 日志文件
+*.log
+
+# 7. 发布/打包输出（执行程序文件夹）
+publish/
+out/
+bin/Debug/
+bin/Release/
+
+# 8. IDE 相关文件夹
+.idea/
+.vscode/
+.vs/ 
+
+# 9. 测试覆盖率、临时文件
+coverage/
+TestResults/
+*.tmp
+*.temp 

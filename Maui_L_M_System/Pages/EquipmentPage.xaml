@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:converters="clr-namespace:Maui_L_M_System.Converters"
+             x:Class="Maui_L_M_System.Pages.EquipmentPage"
+             Title="设备管理">
+    
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:ConnectionInfoConverter x:Key="ConnectionInfoConverter"/>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        
+        <!-- 工具栏 -->
+        <Grid Grid.Row="0" Padding="15" BackgroundColor="LightGray">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            
+            <Button Grid.Column="1" 
+                    Text="添加设备" 
+                    Command="{Binding AddDeviceCommand}"
+                    BackgroundColor="Green"
+                    TextColor="White"
+                    Margin="5,0"/>
+            
+            <Button Grid.Column="2" 
+                    Text="刷新" 
+                    Command="{Binding RefreshCommand}"
+                    BackgroundColor="Blue"
+                    TextColor="White"
+                    Margin="5,0"/>
+        </Grid>
+        
+        <!-- 搜索和筛选 -->
+        <Grid Grid.Row="1" Padding="15" >
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            
+            <Entry Grid.Row="0" Grid.Column="0"
+                   Text="{Binding SearchText}"
+                   Placeholder="搜索设备名称、型号或序列号..."
+                   ClearButtonVisibility="WhileEditing"/>
+            
+            <Picker Grid.Row="0" Grid.Column="1"
+                    ItemsSource="{Binding DeviceStatusOptions}"
+                    SelectedItem="{Binding StatusFilter}"
+                    Title="筛选状态"
+                    WidthRequest="120"
+                    Margin="10,0,0,0"/>
+            
+            <Button Grid.Row="0" Grid.Column="2"
+                    Text="清除"
+                    Command="{Binding ClearFiltersCommand}"
+                    BackgroundColor="Gray"
+                    TextColor="White"
+                    WidthRequest="60"
+                    Margin="10,0,0,0"/>
+        </Grid>
+        
+        <!-- 设备列表 -->
+        <RefreshView Grid.Row="2" 
+                     IsRefreshing="{Binding IsRefreshing}"
+                     Command="{Binding RefreshCommand}">
+            <CollectionView ItemsSource="{Binding FilteredDevices}"
+                           SelectedItem="{Binding SelectedDevice}"
+                           SelectionMode="Single">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Padding="15" BackgroundColor="LightGreen" Margin="5">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <!-- 设备名称和状态 -->
+                            <StackLayout Grid.Row="0" Grid.Column="0" Orientation="Horizontal">
+                                <Label Text="{Binding Name}" 
+                                       FontSize="18" 
+                                       FontAttributes="Bold"
+                                       VerticalOptions="Center"/>
+                                <Frame BackgroundColor="LightBlue"
+                                       Padding="8,4"
+                                       CornerRadius="12"
+                                       HasShadow="False"
+                                       Margin="10,0,0,0">
+                                    <Label Text="{Binding Status}"
+                                           TextColor="White"
+                                           FontSize="12"/>
+                                </Frame>
+                            </StackLayout>
+                            
+                            <!-- 设备型号 -->
+                            <Label Grid.Row="1" Grid.Column="0"
+                                   Text="{Binding Model}"
+                                   TextColor="Gray"
+                                   FontSize="14"
+                                   Margin="0,5,0,0"/>
+                            
+                            <!-- 序列号 -->
+                            <Label Grid.Row="2" Grid.Column="0"
+                                   Text="{Binding SerialNumber, StringFormat='序列号: {0}'}"
+                                   TextColor="Gray"
+                                   FontSize="12"
+                                   Margin="0,2,0,0"/>
+                            
+                            <!-- 协议类型和连接信息 -->
+                            <StackLayout Grid.Row="3" Grid.Column="0" Orientation="Horizontal" Spacing="10">
+                                <Label Text="{Binding ProtocolType, StringFormat='协议: {0}'}"
+                                       TextColor="DarkBlue"
+                                       FontSize="12"/>
+                                <Label Text="{Binding ., Converter={StaticResource ConnectionInfoConverter}}"
+                                       TextColor="DarkGreen"
+                                       FontSize="12"/>
+                            </StackLayout>
+                            
+                            <!-- 操作按钮 -->
+                            <StackLayout Grid.Row="0" Grid.RowSpan="4" Grid.Column="1" 
+                                        Orientation="Vertical" 
+                                        VerticalOptions="Center"
+                                        Spacing="5">
+                                <Button Text="编辑"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.EditDeviceCommand}"
+                                        CommandParameter="{Binding .}"
+                                        BackgroundColor="Orange"
+                                        TextColor="White"
+                                        FontSize="12"
+                                        WidthRequest="60"
+                                        HeightRequest="30"/>
+                                
+                                <Button Text="数据点"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.ViewDataPointsCommand}"
+                                        CommandParameter="{Binding .}"
+                                        BackgroundColor="Blue"
+                                        TextColor="White"
+                                        FontSize="12"
+                                        WidthRequest="60"
+                                        HeightRequest="30"/>
+                                
+                                <Button Text="删除"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.DeleteDeviceCommand}"
+                                        CommandParameter="{Binding .}"
+                                        BackgroundColor="Red"
+                                        TextColor="White"
+                                        FontSize="12"
+                                        WidthRequest="60"
+                                        HeightRequest="30"/>
+                            </StackLayout>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+                
+                <CollectionView.EmptyView>
+                    <StackLayout VerticalOptions="Center" HorizontalOptions="Center" Padding="50">
+                        <Label Text="暂无设备数据"
+                               FontSize="16"
+                               TextColor="Gray"
+                               HorizontalOptions="Center"/>
+                        <Label Text="点击 添加设备 按钮开始添加设备"
+                               FontSize="14"
+                               TextColor="LightGray"
+                               HorizontalOptions="Center"
+                               Margin="0,10,0,0"/>
+                    </StackLayout>
+                </CollectionView.EmptyView>
+            </CollectionView>
+        </RefreshView>
+        
+        <!-- 加载指示器 -->
+        <ActivityIndicator Grid.Row="2"
+                          IsVisible="{Binding IsLoading}"
+                          IsRunning="{Binding IsLoading}"
+                          Color="Blue"
+                          VerticalOptions="Center"
+                          HorizontalOptions="Center"/>
+    </Grid>
+</ContentPage>

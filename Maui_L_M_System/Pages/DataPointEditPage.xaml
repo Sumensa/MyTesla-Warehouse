@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Maui_L_M_System.Pages.DataPointEditPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:converters="clr-namespace:Maui_L_M_System.Converters"
+    Title="{Binding PageTitle}">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:ObjectNotNullConverter x:Key="ObjectNotNullConverter" />
+            <converters:FunctionTypeTextConverter x:Key="FunctionTypeTextConverter" />
+            <converters:DataTypeTextConverter x:Key="DataTypeTextConverter" />
+            <converters:AccessTypeTextConverter x:Key="AccessTypeTextConverter" />
+            <converters:StringNotEmptyConverter x:Key="StringNotEmptyConverter" />
+            <converters:BoolToColorConverter x:Key="BoolToColorConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <StackLayout Padding="20" Spacing="15">
+
+            <!--  设备信息显示  -->
+            <Frame
+                Padding="15"
+                BackgroundColor="LightBlue"
+                CornerRadius="10"
+                IsVisible="{Binding Device, Converter={StaticResource ObjectNotNullConverter}}">
+                <StackLayout Spacing="5">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="16"
+                        Text="所属设备" />
+                    <Label FontSize="14" Text="{Binding Device.Name, StringFormat='设备名称: {0}'}" />
+                    <Label
+                        FontSize="14"
+                        Text="{Binding Device.ProtocolType, StringFormat='通信协议: {0}'}"
+                        TextColor="DarkBlue" />
+                </StackLayout>
+            </Frame>
+
+            <!--  数据点基本信息  -->
+            <Frame
+                Padding="15"
+                BackgroundColor="LightGreen"
+                CornerRadius="10">
+                <StackLayout Spacing="15">
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="18"
+                        Text="数据点基本信息" />
+
+                    <StackLayout>
+                        <Label FontAttributes="Bold" Text="数据点名称 *" />
+                        <Entry
+                            MaxLength="100"
+                            Placeholder="请输入数据点名称"
+                            Text="{Binding Name}" />
+                    </StackLayout>
+
+                    <StackLayout>
+                        <Label FontAttributes="Bold" Text="功能码 *" />
+                        <Picker
+                            Title="选择功能码"
+                            ItemsSource="{Binding FunctionTypeOptions}"
+                            SelectedItem="{Binding FunctionType}">
+                            <Picker.ItemDisplayBinding>
+                                <Binding Converter="{StaticResource FunctionTypeTextConverter}" Path="." />
+                            </Picker.ItemDisplayBinding>
+                        </Picker>
+                    </StackLayout>
+
+                    <StackLayout>
+                        <Label FontAttributes="Bold" Text="地址 *" />
+                        <Entry
+                            Keyboard="Numeric"
+                            MaxLength="5"
+                            Placeholder="请输入寄存器地址 (0-65535)"
+                            Text="{Binding Address}" />
+                        <Label
+                            FontSize="12"
+                            IsVisible="{Binding AddressValidationMessage, Converter={StaticResource StringNotEmptyConverter}}"
+                            Text="{Binding AddressValidationMessage}"
+                            TextColor="{Binding IsAddressValid, Converter={StaticResource BoolToColorConverter}}" />
+                    </StackLayout>
+
+                    <StackLayout>
+                        <Label FontAttributes="Bold" Text="数据类型 *" />
+                        <Picker
+                            Title="选择数据类型"
+                            ItemsSource="{Binding DataTypeOptions}"
+                            SelectedItem="{Binding DataType}">
+                            <Picker.ItemDisplayBinding>
+                                <Binding Converter="{StaticResource DataTypeTextConverter}" Path="." />
+                            </Picker.ItemDisplayBinding>
+                        </Picker>
+                    </StackLayout>
+
+                    <StackLayout>
+                        <Label FontAttributes="Bold" Text="访问类型 *" />
+                        <Picker
+                            Title="选择访问类型"
+                            ItemsSource="{Binding AccessTypeOptions}"
+                            SelectedItem="{Binding AccessType}">
+                            <Picker.ItemDisplayBinding>
+                                <Binding Converter="{StaticResource AccessTypeTextConverter}" Path="." />
+                            </Picker.ItemDisplayBinding>
+                        </Picker>
+                    </StackLayout>
+
+                    <StackLayout>
+                        <Label FontAttributes="Bold" Text="单位" />
+                        <Entry
+                            MaxLength="20"
+                            Placeholder="请输入单位（可选）"
+                            Text="{Binding Unit}" />
+                    </StackLayout>
+
+                    <StackLayout>
+                        <Label FontAttributes="Bold" Text="描述" />
+                        <Editor
+                            HeightRequest="80"
+                            MaxLength="500"
+                            Placeholder="请输入数据点描述（可选）"
+                            Text="{Binding Description}" />
+                    </StackLayout>
+                </StackLayout>
+            </Frame>
+
+            <!--  操作按钮  -->
+            <Grid
+                Margin="0,20,0,0"
+                ColumnDefinitions="*,*"
+                ColumnSpacing="15">
+                <Button
+                    Grid.Column="0"
+                    BackgroundColor="Gray"
+                    Command="{Binding CancelCommand}"
+                    HeightRequest="50"
+                    Text="取消"
+                    TextColor="White" />
+
+                <Button
+                    Grid.Column="1"
+                    BackgroundColor="Green"
+                    Command="{Binding SaveCommand}"
+                    HeightRequest="50"
+                    Text="{Binding SaveButtonText}"
+                    TextColor="White" />
+            </Grid>
+
+        </StackLayout>
+    </ScrollView>
+</ContentPage>
